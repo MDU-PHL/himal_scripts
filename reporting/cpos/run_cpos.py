@@ -37,11 +37,8 @@ grep {isolate} list.txt
 # screen for any isolates that should not be analysed
 grep -f list.txt /home/mdu/analysis/surveillance/isolates_lists/*txt | less
 
-mdu reads --idfile list.txt > reads_raw.tab
+mdu reads --idfile list.txt | awk 'BEGIN{{OFS=FS="\\t"}} {{gsub("2\\\\.trim","1.trim",$2); gsub("1\\\\.trim","2.trim",$3); print}}' > reads.tab
 mdu contigs --idfile list.txt --assemblier shovill > contigs.tab
-
-# change 1.trim to 2.trim in column 2, and 2.trim to 1.trim in column 3
-awk 'BEGIN{{OFS=FS="\\t"}} {{gsub("2\\\\.trim","1.trim",$2); gsub("1\\\\.trim","2.trim",$3); print}}' reads_raw.tab > reads.tab
 
 # check if run-ids match between reads and contigs files
 ca bioinf_env
@@ -49,13 +46,23 @@ bash /home/hccooper/helena_scripts/helper_scripts/check-run-ids.sh
 
 wc -l reads.tab contigs.tab list.txt
 
+# If no reference is provided, use the following command to find the reference for the isolates of interest [Optional]
+csvtk -t cut -f ISOLATE,SPECIES,SCHEME,ST,TYPER,SEROTYPE,CONTIGS,AVGQUAL,DEPTH,COVERAGE search-PASS.tab | csvtk -t pretty | less -S
+
+
 grep {reference} contigs.tab
 
 cp <path_from_above_grep_command> {reference}-shovill-ref.fa
 
 tmux new -s {job_id}
 conda activate bohra_nf
-bohra run -i reads.tab -c contigs.tab -r {reference}-shovill-ref.fa -j {job_id} -p default --cpus 150 --proceed
+echo $KRAKEN2_DEFAULT_DB
+KRAKEN2_DEFAULT_DB=/tmp/pluspf
+
+bohra run -i reads.tab -c contigs.tab -r {reference}-shovill-ref.fa -j {job_id} -p default --cpus 150 # --proceed
+
+# load kraken2 database into memory to speed up the analysis 
+# dd if=/tmp/pluspf/hash.k2d of=/dev/null bs=64M status=progress
 
 mkdir -p /home/{user}/public_html/MDU/REPORTS/CPO/{job_id}/
 cp /home/mdu/analysis/sharepoint/2026/{job_id}/report/report_default.html /home/{user}/public_html/MDU/REPORTS/CPO/{job_id}/
