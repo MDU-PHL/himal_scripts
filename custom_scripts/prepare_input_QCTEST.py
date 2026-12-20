@@ -99,7 +99,7 @@ def prepare_files(reads_file, search_file):
     distribute = pd.DataFrame({
         "MDU#": matching_search["ISOLATE"],
         "Species": matching_search["SPECIES_EXP"],
-        "Section": "XXX",
+        "Section": "MDDI",
         "MDU Job No": "standard_bacteria",
         "SUB_ID": matching_search["ISOLATE"],
     })
