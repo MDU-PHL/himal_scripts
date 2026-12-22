@@ -487,7 +487,9 @@ def initialise_db(
     st_dir.mkdir(parents=True, exist_ok=True)
     logger.info("Ensured database directories exist: %s and %s", species_dir, st_dir)
 
-    target_ref = st_dir / f"{ref_id}-ref.fa"
+    # target_ref = st_dir / f"{ref_id}-ref.fa"
+    # target_ref with REF_GLOB pattern
+    target_ref = st_dir / f"{ref_id}{REF_GLOB}"
     existing_refs = sorted(st_dir.glob(REF_GLOB))
 
     if target_ref.is_file():
