@@ -31,7 +31,7 @@ import subprocess
 import sys
 
 TAB_FILES = ("reads.tab", "contigs.tab", "search.tab")
-REF_GLOB = "*-ref.fa"
+REF_GLOB = "*-shovill-ref.fa"
 LOG_FORMAT = "[%(asctime)s] <%(levelname)s> %(message)s"
 LOG_DATEFMT = "%Y-%m-%d %H:%M:%S"
 
