@@ -71,40 +71,16 @@ class UpdateStats:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse command-line arguments."""
     epilog = """\
+======================================================================================================================================================
 Examples:
-  Update an existing ST258 database and stage files in the current directory:
-    python3 cpo_job.py \\
-      -d /path/to/cpo_db \\
-      -g Klebsiella \\
-      -s pneumoniae \\
-      -t 258 \\
-      -r input_reads.tab \\
-      -c input_contigs.tab \\
-      -S input_search.tab
+  Update an existing ST258 database and stage files in the current directory:  
+    python3 cpo_job.py -d /path/to/cpo_db -g Klebsiella -s pneumoniae -t 258 -r input_reads.tab -c input_contigs.tab -S input_search.tab
 
   Initialise a new species or ST directory with a reference isolate:
-    python3 cpo_job.py \\
-      -d /path/to/cpo_db \\
-      -g Klebsiella \\
-      -s pneumoniae \\
-      -t 258 \\
-      -r curated_reads.tab \\
-      -c curated_contigs.tab \\
-      -S curated_search.tab \\
-      --init \\
-      -R <MDU_ID_Ref>
+    python3 cpo_job.py -d /path/to/cpo_db -g Escherichia -s coli -t 131 -r curated_reads.tab -c curated_contigs.tab -S curated_search.tab --init -R <MDU_ID_Ref>
 
   Stage updated ST files into a specific working directory with debug logging:
-    python3 cpo_job.py \\
-      -d /path/to/cpo_db \\
-      -g Escherichia \\
-      -s coli \\
-      -t 131 \\
-      -r reads.tab \\
-      -c contigs.tab \\
-      -S search.tab \\
-      -o ./work_st131 \\
-      -v
+    python3 cpo_job.py -d /home/user/cpo_db -g Escherichia -s coli -t 131 -r reads.tab -c contigs.tab -S search.tab -o ./work_st131 -v
 """
     parser = argparse.ArgumentParser(
         prog="cpo_job.py",
@@ -119,9 +95,10 @@ Examples:
     parser.add_argument(
         "-d",
         "--db-dir",
-        required=True,
+        # required=True,
+        default=Path("/home/mdu/analysis/surveillance/cpo"),
         type=Path,
-        help="Path to the root CPO jobs database directory.",
+        help="Path to the root CPO jobs database directory (default: /home/mdu/analysis/surveillance/cpo).",
     )
     parser.add_argument(
         "-g",
