@@ -489,7 +489,7 @@ def initialise_db(
 
     # target_ref = st_dir / f"{ref_id}-ref.fa"
     # target_ref with REF_GLOB pattern
-    target_ref = st_dir / f"{ref_id}{REF_GLOB}"
+    target_ref = st_dir / f"{ref_id}{REF_GLOB[1:]}"
     existing_refs = sorted(st_dir.glob(REF_GLOB))
 
     if target_ref.is_file():
